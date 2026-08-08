@@ -5,11 +5,11 @@ import { Icons } from "@workspace/ui/icons"
 <footer class="flex flex-col">
   <div class="h-control border-t">
     <div class="h-full container">
-      <div class="h-full border-x flex justify-between">
+      <div class="h-full border-x flex justify-between relative">
         <button
           data-scroll="down"
           aria-label="Scroll down"
-          class="h-full w-control border-r border-r-border text-muted-foreground layout:opacity-50 cursor-default transition-colors inline-flex items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4"
+          class="nav-btn h-full w-control border-r border-r-border text-muted-foreground layout:opacity-50 cursor-default transition-colors inline-flex items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4"
         >
           <Icons.ArrowDown />
         </button>
@@ -17,10 +17,18 @@ import { Icons } from "@workspace/ui/icons"
         <button
           data-scroll="up"
           aria-label="Scroll up"
-          class="h-full w-control border-l border-l-border text-muted-foreground layout:opacity-50 cursor-default transition-colors inline-flex items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4"
+          class="nav-btn h-full w-control border-l border-l-border text-muted-foreground layout:opacity-50 cursor-default transition-colors inline-flex items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4"
         >
           <Icons.ArrowUp />
         </button>
+        <p
+          id="nav-hint"
+          data-side="down"
+          hidden
+          class="absolute bottom-full h-control px-2 grid place-items-center text-xs whitespace-nowrap bg-popover text-popover-foreground border border-border shadow-md rounded-none m-0"
+        >
+          Smaller-screen navigation
+        </p>
       </div>
     </div>
   </div>
@@ -33,6 +41,8 @@ import { Icons } from "@workspace/ui/icons"
 
 <script>
   const SCROLL_RATIO = 0.85
+  const LAYOUT_QUERY = "(min-width: 1280px)"
+  const HINT_TIMEOUT = 2000
 
   const scrollMain = (direction: "up" | "down") => {
     const root = document.querySelector("#main-scroll")
@@ -47,6 +57,29 @@ import { Icons } from "@workspace/ui/icons"
     })
   }
 
+  let hintTimer: ReturnType<typeof setTimeout> | undefined
+
+  const showHint = (direction: "up" | "down") => {
+    const hint = document.querySelector<HTMLElement>("#nav-hint")
+    if (!hint) {
+      return
+    }
+
+    hint.style.left = direction === "down" ? "0" : ""
+    hint.style.right = direction === "up" ? "0" : ""
+    hint.classList.toggle("border-l-0", direction === "down")
+    hint.classList.toggle("border-r-0", direction === "up")
+    hint.dataset.side = direction
+    hint.hidden = false
+
+    if (hintTimer) {
+      clearTimeout(hintTimer)
+    }
+    hintTimer = setTimeout(() => {
+      hint.hidden = true
+    }, HINT_TIMEOUT)
+  }
+
   document.querySelector("footer")?.addEventListener("click", (event) => {
     const target = (event.target as HTMLElement | null)?.closest("[data-scroll]")
     if (!(target instanceof HTMLElement)) {
@@ -54,8 +87,15 @@ import { Icons } from "@workspace/ui/icons"
     }
 
     const direction = target.dataset.scroll
-    if (direction === "up" || direction === "down") {
-      scrollMain(direction)
+    if (direction !== "up" && direction !== "down") {
+      return
     }
+
+    if (window.matchMedia(LAYOUT_QUERY).matches) {
+      showHint(direction)
+      return
+    }
+
+    scrollMain(direction)
   })
 </script>

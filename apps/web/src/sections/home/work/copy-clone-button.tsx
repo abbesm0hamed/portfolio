@@ -27,7 +27,8 @@ export function CopyCloneButton({ repo }: { repo: string }) {
       <PopoverContent
         align="end"
         side="top"
-        className="w-auto p-1 rounded-none border-border"
+        sideOffset={0}
+        className="h-control w-auto p-0 rounded-none border-border border-b-0"
       >
         <Button
           size="sm"
