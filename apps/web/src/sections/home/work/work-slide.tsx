@@ -23,7 +23,7 @@ export function WorkSlide({ work }: { work: Work }) {
   const hasImages = work.images.length > 0;
 
   return (
-    <div className="grid size-full grid-rows-[0.4fr_auto] layout:grid-cols-[1fr_2fr] layout:grid-rows-1">
+    <div className="grid size-full grid-rows-[0.45fr_0.55fr] layout:grid-cols-[1fr_2fr] layout:grid-rows-1">
       <div className="flex min-h-0 min-w-0 flex-col overflow-hidden layout:h-full">
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">
           <span className="text-[0.625rem] tracking-[0.2em] uppercase text-muted-foreground">

@@ -18,7 +18,7 @@ export function CopyCloneButton({ repo }: { repo: string }) {
           <Button
             variant="ghost"
             aria-label="Clone repository command"
-            className="h-control w-control m-0 p-0 text-muted-foreground hover:text-foreground rounded-none border-l border-l-border"
+            className="h-control w-control m-0 p-0 px-0 text-muted-foreground hover:text-foreground rounded-none border-l border-l-border"
           />
         }
       >
@@ -33,7 +33,7 @@ export function CopyCloneButton({ repo }: { repo: string }) {
           size="sm"
           variant="ghost"
           onClick={() => copy(cloneCommand)}
-          className="h-7 px-2.5 text-xs font-sans gap-1.5 hover:bg-muted text-muted-foreground hover:text-foreground rounded-none"
+          className="px-2.5 text-xs font-sans gap-1.5 hover:bg-muted text-muted-foreground hover:text-foreground rounded-none"
         >
           {copied ? (
             <>
