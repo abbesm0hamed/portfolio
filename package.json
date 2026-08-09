@@ -49,7 +49,7 @@
     "vite-plus": "0.2.8"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@0.2.2"
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.2.8"
   },
   "packageManager": "bun@1.4.0-canary.1"
 }
