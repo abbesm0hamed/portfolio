@@ -18,10 +18,16 @@ const { entry } = Astro.props;
 if (!entry) {throw new Error("Work not found");}
 
 const { Content } = await render(entry);
-const { title, year, role, stack, repo, images } = entry.data;
+const { title, year, role, stack, repo, images, description } = entry.data;
 ---
 
-<Layout>
+<Layout
+  title={`${title} — Mohamed Abbes`}
+  description={description}
+  type="website"
+  image={images[0] ?? "/images/gh_cover.jpg"}
+  imageAlt={title}
+>
   <div
     class="h-full overflow-y-auto [scrollbar-width:none]"
     id="main-scroll"

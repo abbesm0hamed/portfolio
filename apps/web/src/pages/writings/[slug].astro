@@ -21,6 +21,8 @@ if (!entry) {throw new Error("Writing not found");}
 const { Content } = await render(entry);
 const { title, date } = entry.data;
 
+const isoDate = new Date(date).toISOString();
+
 const base = import.meta.env.PUBLIC_SERVER_URL as string;
 const pageUrl = `${base}/writings/${entry.id}`;
 const promptText = `Please read and summarize this article, then be ready to answer questions about it: ${pageUrl}`;
@@ -28,7 +30,13 @@ const chatgptUrl = `https://chatgpt.com/?q=${encodeURIComponent(promptText)}`;
 const claudeUrl = `https://claude.ai/new?q=${encodeURIComponent(promptText)}`;
 ---
 
-<Layout>
+<Layout
+  title={`${title} — Mohamed Abbes`}
+  description={entry.data.description}
+  type="article"
+  publishedTime={isoDate}
+  imageAlt={title}
+>
   <div
     class="h-full overflow-y-auto [scrollbar-width:none]"
     id="main-scroll"
