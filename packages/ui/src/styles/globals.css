@@ -5,11 +5,9 @@
 @import "@fontsource-variable/noto-sans";
 
 @custom-variant dark (&:is(.dark *));
-/* Short screens in the wide layout (tablet landscape, short laptops): switch
-   to a scrolled view. Gated by min-width so phones, which are also short,
-   keep the plain max-layout stacking instead of getting squeezed. */
-@custom-variant max-layout-h (@media (min-width: theme(--breakpoint-layout)) and (max-height: 1000px));
-@custom-variant max-layout-h-sm (@media (min-width: theme(--breakpoint-layout)) and (max-height: 800px));
+/* Short wide screens need page scrolling instead of clipped fixed rows. */
+@custom-variant max-layout-h (@media (min-width: theme(--breakpoint-layout)) and (max-height: 900px));
+@custom-variant max-layout-h-sm (@media (min-width: theme(--breakpoint-layout)) and (max-height: 720px));
 @source "../../../apps/**/*.{ts,tsx,astro}";
 @source "../../../components/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
