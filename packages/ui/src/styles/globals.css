@@ -6,7 +6,7 @@
 
 @custom-variant dark (&:is(.dark *));
 /* Short wide screens need page scrolling instead of clipped fixed rows. */
-@custom-variant max-layout-h (@media (min-width: theme(--breakpoint-layout)) and (max-height: 1000px));
+@custom-variant max-layout-h (@media (min-width: theme(--breakpoint-layout)) and (max-height: 700px));
 @custom-variant max-layout-h-sm (@media (min-width: theme(--breakpoint-layout)) and (max-height: 720px));
 @source "../../../apps/**/*.{ts,tsx,astro}";
 @source "../../../components/**/*.{ts,tsx}";
