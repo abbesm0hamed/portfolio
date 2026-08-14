@@ -1,9 +1,10 @@
 import type { Activity } from "@workspace/ui/components/kibo-ui/contribution-graph";
 
 const GITHUB_USERNAME = "abbesm0hamed";
-const CACHE_KEY = "https://portfolio.example.com/v2/github-contributions";
-const CACHE_TTL_SECONDS = 6 * 60 * 60;
-const EMPTY_CACHE_TTL_SECONDS = 5 * 60;
+const CACHE_KEY = "https://portfolio.example.com/v3/github-contributions";
+const FRESH_TTL_SECONDS = 6 * 60 * 60;
+const EMPTY_FRESH_TTL_SECONDS = 5 * 60;
+const STALE_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
 const LEVEL_MAP: Record<string, 0 | 1 | 2 | 3 | 4> = {
   FIRST_QUARTILE: 1,
@@ -29,55 +30,14 @@ const CONTRIBUTIONS_QUERY = `query($login: String!) {
   }
 }`;
 
-let memoryCache: { data: Activity[]; timestamp: number; ttl: number } | null =
-  null;
-let inflight: Promise<Activity[]> | null = null;
+interface CacheEntry {
+  data: Activity[];
+  timestamp: number;
+}
 
-const getCache = () =>
-  typeof caches === "undefined"
-    ? undefined
-    : (caches as unknown as { default?: Cache }).default;
-
-const readEdgeCache = async (): Promise<Activity[] | null> => {
-  const cache = getCache();
-
-  if (!cache) {
-    return null;
-  }
-
-  try {
-    const response = await cache.match(CACHE_KEY);
-
-    if (!response) {
-      return null;
-    }
-
-    return (await response.json()) as Activity[];
-  } catch {
-    return null;
-  }
-};
-
-const writeEdgeCache = async (data: Activity[], ttl: number) => {
-  const cache = getCache();
-
-  if (!cache) {
-    return;
-  }
-
-  try {
-    await cache.put(
-      CACHE_KEY,
-      Response.json(data, {
-        headers: {
-          "Cache-Control": `public, max-age=${ttl}`,
-        },
-      })
-    );
-  } catch {
-    // Cache write failed; the request is simply served uncached.
-  }
-};
+interface WaitUntil {
+  waitUntil: (promise: Promise<unknown>) => void;
+}
 
 interface GraphQLResponse {
   data?: {
@@ -96,6 +56,61 @@ interface GraphQLResponse {
     };
   };
 }
+
+let memoryCache: CacheEntry | null = null;
+let inflight: Promise<Activity[]> | null = null;
+
+const getCache = () =>
+  typeof caches === "undefined"
+    ? undefined
+    : (caches as unknown as { default?: Cache }).default;
+
+const readEdgeCache = async (): Promise<CacheEntry | null> => {
+  const cache = getCache();
+
+  if (!cache) {
+    return null;
+  }
+
+  try {
+    const response = await cache.match(CACHE_KEY);
+
+    if (!response) {
+      return null;
+    }
+
+    const entry = (await response.json()) as CacheEntry | null;
+
+    if (!Array.isArray(entry?.data) || typeof entry?.timestamp !== "number") {
+      return null;
+    }
+
+    return entry;
+  } catch {
+    return null;
+  }
+};
+
+const writeEdgeCache = async (entry: CacheEntry) => {
+  const cache = getCache();
+
+  if (!cache) {
+    return;
+  }
+
+  try {
+    await cache.put(
+      CACHE_KEY,
+      Response.json(entry, {
+        headers: {
+          "Cache-Control": `public, max-age=${STALE_MAX_AGE_SECONDS}`,
+        },
+      })
+    );
+  } catch {
+    // Cache write failed; the next request simply revalidates.
+  }
+};
 
 const fetchContributions = async (): Promise<Activity[]> => {
   const token = import.meta.env.GITHUB_TOKEN;
@@ -134,37 +149,84 @@ const fetchContributions = async (): Promise<Activity[]> => {
   );
 };
 
-export async function getContributions(): Promise<Activity[]> {
+const freshTtlFor = (data: Activity[]) =>
+  data.length > 0 ? FRESH_TTL_SECONDS : EMPTY_FRESH_TTL_SECONDS;
+
+const isFresh = (entry: CacheEntry) =>
+  Date.now() - entry.timestamp < freshTtlFor(entry.data) * 1000;
+
+const isUsableStale = (entry: CacheEntry) =>
+  Date.now() - entry.timestamp < STALE_MAX_AGE_SECONDS * 1000;
+
+const revalidate = async (): Promise<Activity[]> => {
+  inflight ??= fetchContributions();
+
+  try {
+    const data = await inflight;
+    const entry = { data, timestamp: Date.now() };
+
+    memoryCache = entry;
+    await writeEdgeCache(entry);
+
+    return data;
+  } catch {
+    return memoryCache?.data ?? [];
+  } finally {
+    inflight = null;
+  }
+};
+
+const revalidateInBackground = (ctx?: WaitUntil) => {
+  const promise = revalidate();
+
+  if (ctx) {
+    ctx.waitUntil(promise);
+    return;
+  }
+
+  void promise;
+};
+
+const serveCacheEntry = (
+  entry: CacheEntry,
+  ctx?: WaitUntil
+): Activity[] | null => {
+  memoryCache = entry;
+
+  if (isFresh(entry)) {
+    return entry.data;
+  }
+
+  if (isUsableStale(entry)) {
+    revalidateInBackground(ctx);
+    return entry.data;
+  }
+
+  return null;
+};
+
+export async function getContributions(ctx?: WaitUntil): Promise<Activity[]> {
+  if (memoryCache) {
+    const cached = serveCacheEntry(memoryCache, ctx);
+
+    if (cached) {
+      return cached;
+    }
+  }
+
   if (inflight) {
     return inflight;
   }
 
-  const now = Date.now();
-  const isFresh = (entry: { timestamp: number; ttl: number }) =>
-    now - entry.timestamp < entry.ttl * 1000;
+  const edgeEntry = await readEdgeCache();
 
-  if (memoryCache && isFresh(memoryCache)) {
-    return memoryCache.data;
+  if (edgeEntry) {
+    const cached = serveCacheEntry(edgeEntry, ctx);
+
+    if (cached) {
+      return cached;
+    }
   }
 
-  const edgeData = await readEdgeCache();
-  if (edgeData) {
-    const ttl =
-      edgeData.length > 0 ? CACHE_TTL_SECONDS : EMPTY_CACHE_TTL_SECONDS;
-    memoryCache = { data: edgeData, timestamp: now, ttl };
-    return edgeData;
-  }
-
-  inflight = fetchContributions();
-  try {
-    const data = await inflight;
-    const ttl = data.length > 0 ? CACHE_TTL_SECONDS : EMPTY_CACHE_TTL_SECONDS;
-    memoryCache = { data, timestamp: Date.now(), ttl };
-    await writeEdgeCache(data, ttl);
-    return data;
-  } catch {
-    return [];
-  } finally {
-    inflight = null;
-  }
+  return revalidate();
 }

@@ -2,6 +2,13 @@
 import { Icons } from "@workspace/ui/icons";
 ---
 
+<link
+  rel="preload"
+  as="fetch"
+  href="/api/contributions"
+  crossorigin="anonymous"
+/>
+
 <div class="h-full w-full layout:border-r border-b overflow-hidden bg-elevated dark:bg-elevated flex flex-col">
   <div class="flex items-center justify-between h-control border-b shrink-0">
     <span class="text-[0.7rem] tracking-[0.2em] uppercase text-muted-foreground pl-6">
@@ -59,6 +66,24 @@ import { Icons } from "@workspace/ui/icons";
   const formatLocalDate = (d: Date) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+  let dataPromise: Promise<{ date: string; level: number }[]> | null = null;
+
+  const getContributions = (): Promise<{ date: string; level: number }[]> => {
+    dataPromise ??= (async () => {
+      try {
+        const res = await fetch("/api/contributions");
+        return (await res.json()) as { date: string; level: number }[];
+      } catch (error) {
+        dataPromise = null;
+        throw error;
+      }
+    })();
+
+    return dataPromise;
+  };
+
+  void getContributions();
+
   const loadHeatmap = async () => {
     const svg = document.querySelector("#gh-heatmap");
     if (!svg) {
@@ -66,9 +91,7 @@ import { Icons } from "@workspace/ui/icons";
     }
 
     try {
-      const res = await fetch("/api/contributions");
-      const contributions: { date: string; level: number }[] =
-        await res.json();
+      const contributions = await getContributions();
 
       if (!contributions.length) {
         svg.innerHTML = "";
