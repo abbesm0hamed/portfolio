@@ -11,7 +11,7 @@ const TWITTER_HANDLE = "@abbesm0hamed"
 const DEFAULT_TITLE = "Mohamed Abbes"
 const DEFAULT_DESCRIPTION =
   "Software engineer with a background in embedded systems. I build across the stack and care about the details — from how something feels to how it runs."
-const DEFAULT_IMAGE = "/images/gh_cover.jpg"
+const DEFAULT_IMAGE = "/images/me/cover.png"
 const DEFAULT_IMAGE_ALT = "Mohamed Abbes"
 
 interface Props {
@@ -36,7 +36,7 @@ const site = Astro.site ?? new URL("https://abbes.dev")
 const canonicalUrl = new URL(Astro.url.pathname, site).href
 const imageUrl = new URL(image, site).href
 
-const KNOWN_DEFAULT_DIMENSIONS = { height: 1440, width: 2560 }
+const KNOWN_DEFAULT_DIMENSIONS = { height: 887, width: 1774 }
 const ogDimensions = image === DEFAULT_IMAGE ? KNOWN_DEFAULT_DIMENSIONS : null
 ---
 
@@ -44,7 +44,7 @@ const ogDimensions = image === DEFAULT_IMAGE ? KNOWN_DEFAULT_DIMENSIONS : null
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo-with-bg.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
