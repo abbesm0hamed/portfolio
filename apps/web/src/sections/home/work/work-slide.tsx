@@ -23,29 +23,29 @@ export function WorkSlide({ work }: { work: Work }) {
   const hasImages = work.images.length > 0;
 
   return (
-    <div className="grid size-full grid-rows-[0.45fr_0.55fr] layout:grid-cols-[1fr_2fr] layout:grid-rows-1">
-      <div className="flex min-h-0 min-w-0 flex-col overflow-hidden layout:h-full">
+    <div className="layout:grid-cols-[1fr_2fr] layout:grid-rows-1 grid size-full grid-rows-[0.45fr_0.55fr]">
+      <div className="layout:h-full flex min-h-0 min-w-0 flex-col overflow-hidden">
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">
-          <span className="text-[0.625rem] tracking-[0.2em] uppercase text-muted-foreground">
+          <span className="text-muted-foreground text-[0.625rem] tracking-[0.2em] uppercase">
             {work.year} — {work.role} — {work.stack}
           </span>
-          <span className="text-[clamp(1rem,2vw,1.25rem)] font-bold tracking-[0.08em] leading-none mt-4">
+          <span className="mt-4 text-[clamp(1rem,2vw,1.25rem)] leading-none font-bold tracking-[0.08em]">
             {work.title}
           </span>
-          <p className="text-[1rem] text-muted-foreground leading-relaxed">
+          <p className="text-muted-foreground text-[1rem] leading-relaxed">
             {work.desc}
           </p>
         </div>
-        <div className="flex justify-between h-control w-full border-t border-t-border">
+        <div className="h-control border-t-border flex w-full justify-between border-t">
           {work.repo ? (
             <a
               href={work.repo}
               rel="noopener noreferrer"
               target="_blank"
-              className="flex h-control w-control items-center justify-center border-r border-r-border"
+              className="h-control w-control border-r-border flex items-center justify-center border-r"
             >
               <Button
-                className="h-control w-control m-0 p-0 text-muted-foreground hover:text-foreground rounded-none"
+                className="h-control w-control text-muted-foreground hover:text-foreground m-0 rounded-none p-0"
                 variant="ghost"
               >
                 <Icons.GitRepository className="size-4" />
@@ -59,7 +59,7 @@ export function WorkSlide({ work }: { work: Work }) {
         </div>
       </div>
 
-      <div className="min-h-0 min-w-0 overflow-hidden layout:border-l layout:border-l-border layout:h-full max-layout:border-t">
+      <div className="layout:border-l layout:border-l-border layout:h-full max-layout:border-t min-h-0 min-w-0 overflow-hidden">
         <div className="relative size-full overflow-hidden">
           {hasMultipleImages ? (
             <WorkImages images={work.images} title={work.title} />

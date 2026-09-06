@@ -18,7 +18,7 @@ export function CopyCloneButton({ repo }: { repo: string }) {
           <Button
             variant="ghost"
             aria-label="Clone repository command"
-            className="h-control w-control m-0 p-0 px-0 text-muted-foreground hover:text-foreground rounded-none border-l border-l-border"
+            className="h-control w-control text-muted-foreground hover:text-foreground border-l-border m-0 rounded-none border-l p-0 px-0"
           />
         }
       >
@@ -28,18 +28,18 @@ export function CopyCloneButton({ repo }: { repo: string }) {
         align="end"
         side="top"
         sideOffset={0}
-        className="h-control w-auto p-0 rounded-none border-border border-b-0"
+        className="h-control border-border w-auto rounded-none border-b-0 p-0"
       >
         <Button
           size="sm"
           variant="ghost"
           onClick={() => copy(cloneCommand)}
-          className="px-2.5 text-xs font-sans gap-1.5 hover:bg-muted text-muted-foreground hover:text-foreground rounded-none"
+          className="hover:bg-muted text-muted-foreground hover:text-foreground gap-1.5 rounded-none px-2.5 font-sans text-xs"
         >
           {copied ? (
             <>
               <Icons.Check className="size-3.5 text-emerald-500" />
-              <span className="text-emerald-500 font-medium">
+              <span className="font-medium text-emerald-500">
                 Copied git clone
               </span>
             </>

@@ -24,7 +24,7 @@ export const ThemeToggle = () => {
       variant="ghost"
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={toggleTheme}
-      className="h-full w-control border-l border-l-border text-muted-foreground hover:text-foreground"
+      className="w-control border-l-border text-muted-foreground hover:text-foreground h-full border-l"
     >
       <span
         className="inline-block transition-transform duration-500 ease-in-out"

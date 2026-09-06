@@ -474,7 +474,7 @@ export const ContributionGraphLegend = ({
       className={cn("ms-auto flex items-center gap-[3px]", className)}
       {...props}
     >
-      <span className="me-1 text-muted-foreground">
+      <span className="text-muted-foreground me-1">
         {labels.legend?.less || "Less"}
       </span>
       {new Array(maxLevel + 1).fill().map((_, level) =>
@@ -485,7 +485,7 @@ export const ContributionGraphLegend = ({
             <title>{`${level} contributions`}</title>
             <rect
               className={cn(
-                "stroke-[1px] stroke-border",
+                "stroke-border stroke-[1px]",
                 'data-[level="0"]:fill-muted',
                 'data-[level="1"]:fill-muted-foreground/20',
                 'data-[level="2"]:fill-muted-foreground/40',
@@ -501,7 +501,7 @@ export const ContributionGraphLegend = ({
           </svg>
         )
       )}
-      <span className="ms-1 text-muted-foreground">
+      <span className="text-muted-foreground ms-1">
         {labels.legend?.more || "More"}
       </span>
     </div>

@@ -35,7 +35,7 @@ function CopyLinkButton({ slug }: { slug: string }) {
       variant="ghost"
       onClick={() => copy(`${window.location.origin}/writings/${slug}`)}
       aria-label={copied ? "Link copied" : `Copy link to this post`}
-      className="h-control w-control border-t border-t-border text-muted-foreground rounded-none"
+      className="h-control w-control border-t-border text-muted-foreground rounded-none border-t"
     >
       {copied ? (
         <Icons.Check className="size-4" />
@@ -61,23 +61,23 @@ export default function WritingsCarousel({ writings }: WritingsCarouselProps) {
     <Carousel
       opts={{ align: "start", loop: true }}
       setApi={setApi}
-      className="h-full flex-1 flex flex-col"
+      className="flex h-full flex-1 flex-col"
     >
-      <div className="flex justify-between items-center h-control border-b">
-        <span className="text-[0.7rem] leading-none tracking-[0.2em] uppercase text-muted-foreground px-6">
+      <div className="h-control flex items-center justify-between border-b">
+        <span className="text-muted-foreground px-6 text-[0.7rem] leading-none tracking-[0.2em] uppercase">
           Writing
         </span>
         <div className="flex items-center">
           <a
             href={`/writings/${writings[currentIndex]?.slug}`}
-            className="h-control w-control flex items-center justify-center text-muted-foreground border-l border-l-border hover:text-foreground hover:bg-muted"
+            className="h-control w-control text-muted-foreground border-l-border hover:text-foreground hover:bg-muted flex items-center justify-center border-l"
           >
             <Icons.ArrowUpRight className="size-4" />
           </a>
           <CarouselControls className="flex-row-reverse" />
         </div>
       </div>
-      <CarouselContent className="flex-1 m-0 h-full">
+      <CarouselContent className="m-0 h-full flex-1">
         {writings.map((post) => {
           const mdUrl = pageUrl(post.slug);
           const promptText = `Please read and summarize this article, then be ready to answer questions about it: ${mdUrl}`;
@@ -86,26 +86,26 @@ export default function WritingsCarousel({ writings }: WritingsCarouselProps) {
 
           return (
             <CarouselItem key={post.slug} className="p-0">
-              <div className="flex flex-row justify-between h-full">
-                <div className="flex flex-1 flex-col gap-4 p-6 overflow-y-auto">
-                  <span className="text-[0.625rem] tracking-[0.2em] uppercase text-muted-foreground">
+              <div className="flex h-full flex-row justify-between">
+                <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-6">
+                  <span className="text-muted-foreground text-[0.625rem] tracking-[0.2em] uppercase">
                     {post.date}
                   </span>
-                  <span className="text-[clamp(1rem,2vw,1.25rem)] font-bold tracking-[0.08em] leading-none max-w-[25ch] md:layout:max-w-[40ch] pt-4">
+                  <span className="md:layout:max-w-[40ch] max-w-[25ch] pt-4 text-[clamp(1rem,2vw,1.25rem)] leading-none font-bold tracking-[0.08em]">
                     {post.title}
                   </span>
-                  <p className="text-[1rem] text-muted-foreground leading-relaxed max-w-[45ch] layout:max-w-[55ch]">
+                  <p className="text-muted-foreground layout:max-w-[55ch] max-w-[45ch] text-[1rem] leading-relaxed">
                     {post.desc}
                   </p>
                 </div>
-                <div className="flex flex-col justify-between border-l border-border h-full w-control">
+                <div className="border-border w-control flex h-full flex-col justify-between border-l">
                   <div className="flex flex-col">
                     <a
                       href={chatgptUrl}
                       target="_blank"
                       rel="noopener"
                       title="Summarize with ChatGPT"
-                      className="h-control w-control border-b border-b-border flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground"
+                      className="h-control w-control border-b-border text-muted-foreground hover:bg-muted hover:text-foreground flex items-center justify-center border-b"
                     >
                       <Icons.OpenAI className="size-4" />
                     </a>
@@ -114,7 +114,7 @@ export default function WritingsCarousel({ writings }: WritingsCarouselProps) {
                       target="_blank"
                       rel="noopener"
                       title="Summarize with Claude"
-                      className="h-control w-control border-b border-b-border flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground"
+                      className="h-control w-control border-b-border text-muted-foreground hover:bg-muted hover:text-foreground flex items-center justify-center border-b"
                     >
                       <Icons.Claude className="size-4" />
                     </a>

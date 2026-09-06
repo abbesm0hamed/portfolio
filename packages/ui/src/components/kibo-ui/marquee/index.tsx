@@ -41,7 +41,7 @@ export const MarqueeFade = ({
 }: MarqueeFadeProps) => (
   <div
     className={cn(
-      "absolute top-0 bottom-0 z-10 h-full w-24 from-background to-transparent",
+      "from-background absolute top-0 bottom-0 z-10 h-full w-24 to-transparent",
       side === "left" ? "start-0 bg-gradient-to-r" : "end-0 bg-gradient-to-l",
       className
     )}
@@ -53,7 +53,7 @@ export type MarqueeItemProps = HTMLAttributes<HTMLDivElement>;
 
 export const MarqueeItem = ({ className, ...props }: MarqueeItemProps) => (
   <div
-    className={cn("mx-2 flex-shrink-0 h-control w-control", className)}
+    className={cn("h-control w-control mx-2 flex-shrink-0", className)}
     {...props}
   />
 );

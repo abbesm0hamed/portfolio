@@ -148,7 +148,7 @@ const CarouselContent = ({
   return (
     <div
       ref={carouselRef}
-      className="overflow-hidden h-full"
+      className="h-full overflow-hidden"
       data-slot="carousel-content"
     >
       <div
@@ -199,7 +199,7 @@ const CarouselPrevious = ({
         "absolute touch-manipulation",
         orientation === "horizontal"
           ? "inset-y-0 -start-12 my-auto"
-          : "-top-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2",
+          : "start-1/2 -top-12 -translate-x-1/2 rtl:translate-x-1/2",
         className
       )}
       disabled={!canScrollPrev}
@@ -230,7 +230,7 @@ const CarouselNext = ({
         "absolute touch-manipulation",
         orientation === "horizontal"
           ? "inset-y-0 -end-12 my-auto"
-          : "-bottom-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2",
+          : "start-1/2 -bottom-12 -translate-x-1/2 rtl:translate-x-1/2",
         className
       )}
       disabled={!canScrollNext}
@@ -265,12 +265,12 @@ const CarouselControls = ({
   return (
     <div
       data-slot="carousel-controls"
-      className={cn("flex h-control", className)}
+      className={cn("h-control flex", className)}
     >
       <Button
         data-slot="carousel-controls-next"
         variant="ghost"
-        className="h-full w-control rounded-none border-l border-l-border text-muted-foreground hover:text-foreground"
+        className="w-control border-l-border text-muted-foreground hover:text-foreground h-full rounded-none border-l"
         disabled={!canScrollNext}
         onClick={scrollNext}
         aria-label="Next slide"
@@ -280,7 +280,7 @@ const CarouselControls = ({
       <Button
         data-slot="carousel-controls-prev"
         variant="ghost"
-        className="h-full w-control rounded-none border-l border-l-border text-muted-foreground hover:text-foreground"
+        className="w-control border-l-border text-muted-foreground hover:text-foreground h-full rounded-none border-l"
         disabled={!canScrollPrev}
         onClick={scrollPrev}
         aria-label="Previous slide"

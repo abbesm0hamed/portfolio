@@ -33,14 +33,14 @@ export default function WorkCarousel({ works }: WorkCarouselProps) {
       setApi={setApi}
       className="flex h-full min-h-0 flex-1 flex-col border-b"
     >
-      <div className="flex h-control shrink-0 items-center justify-between border-b">
-        <span className="px-6 text-[0.7rem] tracking-[0.2em] uppercase text-muted-foreground">
+      <div className="h-control flex shrink-0 items-center justify-between border-b">
+        <span className="text-muted-foreground px-6 text-[0.7rem] tracking-[0.2em] uppercase">
           Work
         </span>
         <div className="flex items-center">
           <a
             href={`/work/${works[currentIndex]?.slug}`}
-            className="flex h-control w-control items-center justify-center border-l border-l-border text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="h-control w-control border-l-border text-muted-foreground hover:bg-muted hover:text-foreground flex items-center justify-center border-l"
           >
             <Icons.ArrowUpRight className="size-4" />
           </a>
