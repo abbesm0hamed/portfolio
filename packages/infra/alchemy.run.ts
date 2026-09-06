@@ -8,6 +8,7 @@ config({ path: "../../apps/web/.env" });
 const app = await alchemy("me");
 
 export const web = await Astro("web", {
+  adopt: true,
   assets: "../../apps/web/dist/client",
   bindings: {
     GITHUB_TOKEN: alchemy.env.GITHUB_TOKEN!,
