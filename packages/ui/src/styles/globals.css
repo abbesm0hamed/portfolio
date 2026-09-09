@@ -149,10 +149,10 @@
   }
 }
 
-/* Mobile & tablet (touchable screens): more breathing room */
+/* Mobile & tablet (touchable screens): match x padding */
 @media (max-width: 1024px) {
   :root {
-    --spacing-control: 2.5rem;
+    --spacing-control: 2rem;
   }
 }
 
