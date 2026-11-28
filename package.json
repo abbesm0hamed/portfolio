@@ -23,6 +23,7 @@
     "check": "ultracite check",
     "lint": "vp lint",
     "format": "vp fmt",
+    "optimize:images": "bash scripts/optimize-images.sh",
     "staged": "vp staged",
     "dev:web": "vp run --filter web dev",
     "deploy": "vp run --filter @portfolio/infra deploy",

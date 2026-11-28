@@ -1,6 +1,4 @@
 ---
-import { getImage } from "astro:assets";
-import logo from "../../public/logo-with-bg.png";
 import { ClientRouter, fade } from "astro:transitions";
 import PostHog from "@/components/posthog.astro"
 import Header from "@/sections/header.astro"
@@ -13,7 +11,7 @@ const TWITTER_HANDLE = "@abbesm0hamed"
 const DEFAULT_TITLE = "Mohamed Abbes"
 const DEFAULT_DESCRIPTION =
   "Software engineer with a background in embedded systems. I build across the stack and care about the details — from how something feels to how it runs."
-const DEFAULT_IMAGE = "/images/me/cover.png"
+const DEFAULT_IMAGE = "/images/me/cover.jpg"
 const DEFAULT_IMAGE_ALT = "Mohamed Abbes"
 
 interface Props {
@@ -40,14 +38,13 @@ const imageUrl = new URL(image, site).href
 
 const KNOWN_DEFAULT_DIMENSIONS = { height: 887, width: 1774 }
 const ogDimensions = image === DEFAULT_IMAGE ? KNOWN_DEFAULT_DIMENSIONS : null
-const favicon = await getImage({ format: "png", height: 32, src: logo, width: 32 });
 ---
 
 <html lang="en" class="h-full overflow-hidden" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/png" href={favicon.src} sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

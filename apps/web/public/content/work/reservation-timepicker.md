@@ -7,7 +7,7 @@ stack: TypeScript, Next.js 13, React, date-fns, Tailwind CSS
 repo: https://github.com/abbesm0hamed/reservation-timepicker
 url: https://reservation-time-picker.vercel.app
 images:
-  - /images/work/reservation-timepicker/index.png
+  - /images/work/reservation-timepicker/index.webp
 ---
 
 ## Overview

@@ -6,8 +6,8 @@ role: Full-Stack
 stack: TypeScript, Next.js, Medusa, PayloadCMS, PostgreSQL
 repo: https://github.com/abbesm0hamed/paydusa
 images:
-  - /images/work/paydusa/paydusa_home.png
-  - /images/work/paydusa/paydusa_store.png
+  - /images/work/paydusa/paydusa_home.webp
+  - /images/work/paydusa/paydusa_store.webp
 ---
 
 ## Overview

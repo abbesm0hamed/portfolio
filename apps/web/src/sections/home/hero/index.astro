@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets"
-import portrait from "../../../../public/images/me/young_me.png"
 import SocialBar from "@/components/social-bar.astro"
 import ResumeButton from "@/components/resume-button.astro"
 import { Badge } from "@workspace/ui/components/badge"
@@ -28,14 +26,15 @@ import { Icons } from "@workspace/ui/icons"
 </div>
 
 <div class="w-full p-2 border-b bg-surface overflow-hidden min-h-0 max-layout:min-h-[18rem] max-layout:max-h-[25rem] max-layout:aspect-[16/10] layout:h-full layout:min-h-0 layout:aspect-auto">
-  <Image
-    src={portrait}
+  <img
+    src="/images/me/young_me-640.webp"
+    srcset="/images/me/young_me-400.webp 400w, /images/me/young_me-640.webp 640w, /images/me/young_me-960.webp 960w, /images/me/young_me-1200.webp 1200w"
     alt="Young Mohamed at a computer"
     class="size-full object-cover"
-    widths={[400, 640, 960, 1200]}
     sizes="(max-width: 767px) calc(100vw - 82px), (max-width: 1535px) 30vw, 420px"
     width={640}
-    format="webp"
+    height={480}
+    decoding="async"
     loading="eager"
     fetchpriority="high"
   />
