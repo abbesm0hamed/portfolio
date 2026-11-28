@@ -16,6 +16,7 @@ const { items } = Astro.props;
     </span>
     <a
       href="https://github.com/abbesm0hamed/dofs"
+      aria-label="View my dotfiles repository"
       rel="noopener noreferrer"
       target="_blank"
       class="flex h-control w-control border-l border-border items-center justify-center text-muted-foreground hover:text-foreground transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4"
@@ -31,13 +32,13 @@ const { items } = Astro.props;
       {items.map((item) => (
         <div class="space-y-1">
           <div class="flex items-baseline gap-2">
-            <span class="text-muted-foreground/50 select-none pt-0.5">
+            <span aria-hidden="true" class="text-muted-foreground select-none pt-0.5">
               $
             </span>
             <span class="text-foreground/80">{item.cmd}</span>
           </div>
           <div class="ml-5 space-y-1">
-            <span class="text-muted-foreground/50 select-none">
+            <span class="text-muted-foreground select-none">
               # {item.category}
             </span>
             <div class="text-foreground font-semibold">
@@ -49,7 +50,7 @@ const { items } = Astro.props;
           </div>
         </div>
       ))}
-      <div class="flex items-center gap-2 text-muted-foreground/50">
+      <div aria-hidden="true" class="flex items-center gap-2 text-muted-foreground">
         <span class="flex items-center justify-center pt-[0.2rem]">
           $
         </span>
@@ -64,12 +65,12 @@ const { items } = Astro.props;
     <span class="text-[0.625rem] tracking-[0.25em] uppercase font-mono bg-background/90 px-2 py-1 rounded border border-border backdrop-blur-xs shadow-xs">
       More
     </span>
-    <Icons.ArrowDown class="animate-bounce text-muted-foreground/80" />
+    <Icons.ArrowDown className="animate-bounce text-muted-foreground/80" />
   </div>
 </div>
 
 <script>
-  function initTerminalScroll() {
+  const initTerminalScroll = () => {
     const scrollEl = document.querySelector("[data-terminal-scroll]");
     const indicator = document.querySelector("[data-scroll-indicator]");
     if (!(scrollEl instanceof HTMLElement) || !(indicator instanceof HTMLElement)) {
@@ -93,7 +94,7 @@ const { items } = Astro.props;
     const observer = new ResizeObserver(check);
     observer.observe(scrollEl);
     scrollEl.addEventListener("scroll", check);
-  }
+  };
 
   initTerminalScroll();
 </script>

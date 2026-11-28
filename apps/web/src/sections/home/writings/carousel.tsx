@@ -23,7 +23,7 @@ interface WritingsCarouselProps {
 }
 
 function pageUrl(slug: string) {
-  const base = import.meta.env.PUBLIC_SERVER_URL as string;
+  const base = import.meta.env["PUBLIC_SERVER_URL"] as string;
   return `${base}/writings/${slug}`;
 }
 
@@ -70,6 +70,7 @@ export default function WritingsCarousel({ writings }: WritingsCarouselProps) {
         <div className="flex items-center">
           <a
             href={`/writings/${writings[currentIndex]?.slug}`}
+            aria-label={`Read ${writings[currentIndex]?.title}`}
             className="h-control w-control text-muted-foreground border-l-border hover:text-foreground hover:bg-muted flex items-center justify-center border-l"
           >
             <Icons.ArrowUpRight className="size-4" />

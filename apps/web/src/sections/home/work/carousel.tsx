@@ -40,6 +40,7 @@ export default function WorkCarousel({ works }: WorkCarouselProps) {
         <div className="flex items-center">
           <a
             href={`/work/${works[currentIndex]?.slug}`}
+            aria-label={`Read about ${works[currentIndex]?.title}`}
             className="h-control w-control border-l-border text-muted-foreground hover:bg-muted hover:text-foreground flex items-center justify-center border-l"
           >
             <Icons.ArrowUpRight className="size-4" />

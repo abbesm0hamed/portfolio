@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets"
+import portrait from "../../../../public/images/me/young_me.png"
 import SocialBar from "@/components/social-bar.astro"
 import ResumeButton from "@/components/resume-button.astro"
 import { Badge } from "@workspace/ui/components/badge"
@@ -8,9 +10,9 @@ import { Icons } from "@workspace/ui/icons"
 <div class="layout:border-r border-b flex flex-col justify-between overflow-hidden min-h-0 max-h-full">
   <div class="relative flex-1 flex flex-col justify-center">
     <div class="relative z-10 max-w-[42rem] flex flex-col p-6">
-      <span class="text-[clamp(1.125rem,3.5vw,1.375rem)] font-bold tracking-[0.15em] leading-none">Mohamed Abbes</span>
+      <h1 class="text-[clamp(1.125rem,3.5vw,1.375rem)] font-bold tracking-[0.15em] leading-none">Mohamed Abbes</h1>
       <span class="text-[0.8125rem] tracking-[0.2em] uppercase text-muted-foreground mt-2 font-semibold">Code Composer!</span>
-      <Badge variant="outline" class="mt-2 gap-1.5 px-2.5 font-semibold tracking-[0.05em]">
+      <Badge variant="outline" className="mt-2 gap-1.5 px-2.5 font-semibold tracking-[0.05em]">
         FOCUS: make <Icons.EffectTs aria-hidden="true" /> Effect TS the default
       </Badge>
       <p class="text-[1.1rem] text-muted-foreground leading-relaxed mt-2">
@@ -26,5 +28,15 @@ import { Icons } from "@workspace/ui/icons"
 </div>
 
 <div class="w-full p-2 border-b bg-surface overflow-hidden min-h-0 max-layout:min-h-[18rem] max-layout:max-h-[25rem] max-layout:aspect-[16/10] layout:h-full layout:min-h-0 layout:aspect-auto">
-  <img src="/images/me/young_me.png" alt="Young Mohamed at a computer" class="size-full object-cover" />
+  <Image
+    src={portrait}
+    alt="Young Mohamed at a computer"
+    class="size-full object-cover"
+    widths={[400, 640, 960, 1200]}
+    sizes="(max-width: 767px) calc(100vw - 82px), (max-width: 1535px) 30vw, 420px"
+    width={640}
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+  />
 </div>

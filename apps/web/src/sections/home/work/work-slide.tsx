@@ -1,4 +1,3 @@
-import { Button } from "@workspace/ui/components/button";
 import { Icons } from "@workspace/ui/icons";
 
 import { CopyCloneButton } from "./copy-clone-button";
@@ -40,16 +39,12 @@ export function WorkSlide({ work }: { work: Work }) {
           {work.repo ? (
             <a
               href={work.repo}
+              aria-label={`View ${work.title} repository`}
               rel="noopener noreferrer"
               target="_blank"
-              className="h-control w-control border-r-border flex items-center justify-center border-r"
+              className="h-control w-control text-muted-foreground hover:text-foreground border-r-border flex shrink-0 items-center justify-center border-r focus-visible:outline-2"
             >
-              <Button
-                className="h-control w-control text-muted-foreground hover:text-foreground m-0 rounded-none p-0"
-                variant="ghost"
-              >
-                <Icons.GitRepository className="size-4" />
-              </Button>
+              <Icons.GitRepository aria-hidden="true" className="size-4" />
             </a>
           ) : null}
           <div className="flex-1" />
@@ -65,6 +60,8 @@ export function WorkSlide({ work }: { work: Work }) {
             <WorkImages images={work.images} title={work.title} />
           ) : (
             <img
+              loading="lazy"
+              decoding="async"
               alt={work.title}
               className="size-full object-cover"
               src={hasImages ? work.images[0] : "/images/gh_cover.jpg"}

@@ -1,4 +1,6 @@
 ---
+import { getImage } from "astro:assets";
+import logo from "../../public/logo-with-bg.png";
 import { ClientRouter, fade } from "astro:transitions";
 import PostHog from "@/components/posthog.astro"
 import Header from "@/sections/header.astro"
@@ -38,13 +40,14 @@ const imageUrl = new URL(image, site).href
 
 const KNOWN_DEFAULT_DIMENSIONS = { height: 887, width: 1774 }
 const ogDimensions = image === DEFAULT_IMAGE ? KNOWN_DEFAULT_DIMENSIONS : null
+const favicon = await getImage({ format: "png", height: 32, src: logo, width: 32 });
 ---
 
 <html lang="en" class="h-full overflow-hidden" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/png" href="/logo-with-bg.png" />
+    <link rel="icon" type="image/png" href={favicon.src} sizes="32x32" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -61,8 +64,8 @@ const ogDimensions = image === DEFAULT_IMAGE ? KNOWN_DEFAULT_DIMENSIONS : null
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={imageAlt} />
-    {ogDimensions && <meta property="og:image:width" content={ogDimensions.width} />}
-    {ogDimensions && <meta property="og:image:height" content={ogDimensions.height} />}
+    {ogDimensions && <meta property="og:image:width" content={String(ogDimensions.width)} />}
+    {ogDimensions && <meta property="og:image:height" content={String(ogDimensions.height)} />}
     {type === "article" && publishedTime && (
       <meta property="article:published_time" content={publishedTime} />
     )}
@@ -78,25 +81,27 @@ const ogDimensions = image === DEFAULT_IMAGE ? KNOWN_DEFAULT_DIMENSIONS : null
     <ClientRouter />
     <PostHog />
     <script is:inline>
-      function applyTheme() {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const isDark = stored === "dark" || (!stored && prefersDark);
-        document.documentElement.classList.toggle("dark", isDark);
-      }
-      document.addEventListener("astro:after-swap", applyTheme);
-      applyTheme();
+      (() => {
+        function applyTheme() {
+          const stored = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = stored === "dark" || (!stored && prefersDark);
+          document.documentElement.classList.toggle("dark", isDark);
+        }
+        document.addEventListener("astro:after-swap", applyTheme);
+        applyTheme();
+      })();
     </script>
   </head>
   <body class="h-dvh flex flex-col overflow-hidden bg-background text-foreground">
     <Header transition:persist />
-    <div class="flex-1 min-h-0">
+    <main class="flex-1 min-h-0">
       <div class="container h-full min-h-0">
         <div class="border-x h-full min-h-0 overflow-hidden" transition:animate={fadeIn}>
           <slot />
         </div>
       </div>
-    </div>
+    </main>
     <Footer transition:persist />
   </body>
 </html>

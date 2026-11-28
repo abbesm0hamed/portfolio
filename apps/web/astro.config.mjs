@@ -8,7 +8,9 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    imageService: { build: "compile", runtime: "cloudflare-binding" },
+  }),
   integrations: [react(), sitemap()],
   output: "server",
   site: "https://abbes.dev",

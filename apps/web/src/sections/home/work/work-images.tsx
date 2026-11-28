@@ -17,6 +17,8 @@ export default function WorkImages({ images, title }: WorkImagesProps) {
         {images.map((src, i) => (
           <CarouselItem key={src} className="size-full p-0">
             <img
+              loading="lazy"
+              decoding="async"
               alt={`${title} ${i + 1}`}
               className="size-full object-cover"
               src={src}
