@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import WorkCarousel from "./carousel.tsx"
+import WorkCarousel from "./carousel.tsx";
 
 const workEntries = await getCollection("work");
 const works = workEntries.map((entry, i) => ({
@@ -18,6 +18,100 @@ const works = workEntries.map((entry, i) => ({
 }));
 ---
 
-<div class="h-full min-h-0 max-h-full max-layout:min-h-[45rem]">
+<div class="work-frame h-full min-h-0 max-h-full max-layout:min-h-[45rem]">
   <WorkCarousel works={works} client:visible />
+  <span aria-hidden="true" class="work-bloom"></span>
 </div>
+
+<style>
+  @property --work-light-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 45deg;
+  }
+
+  .work-frame {
+    position: relative;
+    isolation: isolate;
+    --work-edge: #e0c9a7;
+    --work-light: conic-gradient(
+      from var(--work-light-angle),
+      #df9b43 0deg,
+      #efb760 16deg,
+      transparent 58deg 302deg,
+      #efb760 344deg,
+      #df9b43 360deg
+    );
+    --work-bloom-radius: 6px;
+  }
+
+  :global(.dark) .work-frame {
+    --work-edge: #405a74;
+    --work-light: conic-gradient(
+      from var(--work-light-angle),
+      #c3e0fa 0deg,
+      #83aeda 12deg,
+      transparent 48deg 312deg,
+      #83aeda 348deg,
+      #c3e0fa 360deg
+    );
+    --work-bloom-radius: 5px;
+  }
+
+  @supports (mask-composite: exclude) {
+    .work-bloom,
+    .work-bloom::before,
+    .work-frame::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .work-bloom {
+      --work-bloom-outset: 10px;
+      inset: calc(-1 * var(--work-bloom-outset));
+      padding: calc(var(--work-bloom-outset) + 4px);
+      filter: blur(var(--work-bloom-radius));
+    }
+
+    .work-bloom,
+    .work-frame::after {
+      z-index: 1;
+    }
+
+    .work-bloom::before,
+    .work-frame::after {
+      content: "";
+      padding: 3px;
+      background: var(--work-light) var(--work-edge);
+    }
+
+    .work-bloom,
+    .work-bloom::before,
+    .work-frame::after {
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .work-bloom::before {
+      inset: var(--work-bloom-outset);
+      padding: 4px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .work-frame {
+        animation: work-light-orbit 9s linear infinite;
+      }
+    }
+  }
+
+  @keyframes work-light-orbit {
+    from {
+      --work-light-angle: 45deg;
+    }
+
+    to {
+      --work-light-angle: 405deg;
+    }
+  }
+</style>

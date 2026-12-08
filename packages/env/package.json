@@ -7,13 +7,10 @@
     "./web": "./src/web.ts"
   },
   "dependencies": {
-    "@t3-oss/env-core": "^0.13.11",
-    "dotenv": "catalog:",
-    "zod": "catalog:"
+    "@t3-oss/env-core": "^0.13.11"
   },
   "devDependencies": {
     "@portfolio/config": "workspace:*",
-    "@portfolio/infra": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:"
   }
