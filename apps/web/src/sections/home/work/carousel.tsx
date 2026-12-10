@@ -8,6 +8,7 @@ import type { CarouselApi } from "@workspace/ui/components/carousel";
 import { Icons } from "@workspace/ui/icons";
 import { useCallback, useState } from "react";
 
+import { WorkMetalFrame } from "./metal-frame";
 import { WorkSlide } from "./work-slide";
 import type { Work } from "./work-slide";
 
@@ -31,7 +32,7 @@ export default function WorkCarousel({ works }: WorkCarouselProps) {
       orientation="vertical"
       opts={{ align: "start", dragFree: true, loop: true, watchDrag: false }}
       setApi={setApi}
-      className="flex h-full min-h-0 flex-1 flex-col border-b"
+      className="bg-surface isolate flex h-full min-h-0 flex-1 flex-col"
     >
       <div className="h-control flex shrink-0 items-center justify-between border-b">
         <span className="text-muted-foreground px-6 text-[0.7rem] tracking-[0.2em] uppercase">
@@ -58,6 +59,7 @@ export default function WorkCarousel({ works }: WorkCarouselProps) {
           ))}
         </CarouselContent>
       </div>
+      <WorkMetalFrame />
     </Carousel>
   );
 }

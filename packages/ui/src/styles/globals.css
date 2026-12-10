@@ -276,3 +276,27 @@
 .overlay:target {
   display: block;
 }
+
+/* Paint the rim over the carousel without shifting its grid lines. */
+.work-metal-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.work-metal-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-image: linear-gradient(
+      135deg,
+      #e2e8f0,
+      #64748b,
+      #f8fafc,
+      #64748b,
+      #e2e8f0
+    )
+    1;
+}
