@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "workspaces": {
+    "packages/infra": {
+      "entry": ["alchemy.run.ts"]
+    }
+  }
+}

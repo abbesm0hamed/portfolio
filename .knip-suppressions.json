@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "suppressions": {
+    "apps/web/package.json": {
+      "devDependencies": {
+        "globals": {}
+      }
+    },
+    "package.json": {
+      "catalog": {
+        "default.@cloudflare/workers-types": {}
+      },
+      "dependencies": {
+        "@portfolio/env": {},
+        "dotenv": {},
+        "zod": {}
+      },
+      "devDependencies": {
+        "rolldown": {},
+        "shadcn": {}
+      }
+    },
+    "packages/env/package.json": {
+      "dependencies": {
+        "dotenv": {}
+      },
+      "devDependencies": {
+        "@portfolio/infra": {}
+      }
+    },
+    "packages/infra/package.json": {
+      "dependencies": {
+        "zod": {}
+      },
+      "devDependencies": {
+        "@portfolio/config": {}
+      }
+    },
+    "packages/ui/package.json": {
+      "dependencies": {
+        "zod": {}
+      },
+      "devDependencies": {
+        "@tailwindcss/vite": {},
+        "@turbo/gen": {},
+        "globals": {}
+      }
+    }
+  }
+}
