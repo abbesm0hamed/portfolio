@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import WorkCarousel from "./carousel.tsx"
+import WorkCarousel from "./carousel.tsx";
 
 const workEntries = await getCollection("work");
 const works = workEntries.map((entry, i) => ({
@@ -21,23 +21,18 @@ const works = workEntries.map((entry, i) => ({
 <div class="work-frame h-full min-h-0 max-h-full max-layout:min-h-[45rem]">
   <WorkCarousel works={works} client:visible />
   <svg class="work-border" aria-hidden="true" focusable="false">
-    <rect class="rail" />
-    <g class="trace teal">
-      <rect pathLength="100">
-        <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="12s" repeatCount="indefinite" />
-      </rect>
-      <rect class="tip" pathLength="100">
-        <animate attributeName="stroke-dashoffset" from="-6.3" to="-106.3" dur="12s" repeatCount="indefinite" />
-      </rect>
-    </g>
-    <g class="trace copper">
-      <rect pathLength="100">
-        <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="12s" repeatCount="indefinite" />
-      </rect>
-      <rect class="tip" pathLength="100">
-        <animate attributeName="stroke-dashoffset" from="-6.3" to="-106.3" dur="12s" repeatCount="indefinite" />
-      </rect>
-    </g>
+    <defs>
+      <linearGradient id="work-metal-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="var(--muted-foreground)" />
+        <stop offset="25%" stop-color="var(--ring)" />
+        <stop offset="50%" stop-color="var(--foreground)" />
+        <stop offset="75%" stop-color="var(--ring)" />
+        <stop offset="100%" stop-color="var(--muted-foreground)" />
+      </linearGradient>
+    </defs>
+    <rect class="trace" pathLength="100">
+      <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3s" repeatCount="indefinite" />
+    </rect>
   </svg>
 </div>
 
@@ -63,30 +58,11 @@ const works = workEntries.map((entry, i) => ({
     height: calc(100% - 2px);
   }
 
-  .rail {
-    stroke: color-mix(in srgb, var(--ring, #999) 70%, #478c88);
-  }
-
   .trace {
-    stroke-dasharray: 7 93;
+    stroke: url(#work-metal-gradient);
+    stroke-dasharray: 22 78;
     stroke-width: 2;
     stroke-linecap: round;
-  }
-
-  .teal {
-    stroke: color-mix(in srgb, #19b6a7 80%, var(--foreground, currentColor));
-  }
-
-  .copper {
-    stroke: color-mix(in srgb, #f69159 80%, var(--foreground, currentColor));
-    transform: scaleX(-1);
-    transform-origin: center;
-  }
-
-  .tip {
-    stroke: color-mix(in srgb, #ffdca7 70%, var(--foreground, currentColor));
-    stroke-dasharray: 0.7 99.3;
-    stroke-dashoffset: -6.3;
   }
 
   @media (prefers-reduced-motion: reduce) {
