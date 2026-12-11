@@ -31,7 +31,7 @@ export default function WorkCarousel({ works }: WorkCarouselProps) {
       orientation="vertical"
       opts={{ align: "start", dragFree: true, loop: true, watchDrag: false }}
       setApi={setApi}
-      className="flex h-full min-h-0 flex-1 flex-col border-b"
+      className="relative flex h-full min-h-0 flex-1 flex-col border-b"
     >
       <div className="h-control flex shrink-0 items-center justify-between border-b">
         <span className="text-muted-foreground px-6 text-[0.7rem] tracking-[0.2em] uppercase">

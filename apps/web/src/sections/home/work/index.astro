@@ -18,6 +18,47 @@ const works = workEntries.map((entry, i) => ({
 }));
 ---
 
-<div class="h-full min-h-0 max-h-full max-layout:min-h-[45rem]">
+<div class="work-frame h-full min-h-0 max-h-full max-layout:min-h-[45rem]">
   <WorkCarousel works={works} client:visible />
 </div>
+
+<style>
+  .work-frame {
+    position: relative;
+  }
+
+  .work-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    border: 1px solid var(--ring);
+    border-image: conic-gradient(
+      from var(--work-frame-angle),
+      var(--ring),
+      var(--border) 35%,
+      var(--muted-foreground) 48%,
+      var(--surface) 54%,
+      var(--ring) 70%
+    ) 1;
+  }
+
+  @property --work-frame-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .work-frame::after {
+      animation: frame-reflection 9s linear infinite;
+    }
+  }
+
+  @keyframes frame-reflection {
+    to {
+      --work-frame-angle: 360deg;
+    }
+  }
+</style>
