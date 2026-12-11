@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "portless run --name portfolio astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -26,6 +26,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.2.0",
     "globals": "^17.9.0",
+    "portless": "^0.19.0",
     "typescript": "^6.0.3"
   }
 }
