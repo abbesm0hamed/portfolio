@@ -20,6 +20,25 @@ const works = workEntries.map((entry, i) => ({
 
 <div class="work-frame h-full min-h-0 max-h-full max-layout:min-h-[45rem]">
   <WorkCarousel works={works} client:visible />
+  <svg class="work-border" aria-hidden="true" focusable="false">
+    <rect class="rail" />
+    <g class="trace teal">
+      <rect pathLength="100">
+        <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="12s" repeatCount="indefinite" />
+      </rect>
+      <rect class="tip" pathLength="100">
+        <animate attributeName="stroke-dashoffset" from="-6.3" to="-106.3" dur="12s" repeatCount="indefinite" />
+      </rect>
+    </g>
+    <g class="trace copper">
+      <rect pathLength="100">
+        <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="12s" repeatCount="indefinite" />
+      </rect>
+      <rect class="tip" pathLength="100">
+        <animate attributeName="stroke-dashoffset" from="-6.3" to="-106.3" dur="12s" repeatCount="indefinite" />
+      </rect>
+    </g>
+  </svg>
 </div>
 
 <style>
@@ -27,38 +46,52 @@ const works = workEntries.map((entry, i) => ({
     position: relative;
   }
 
-  .work-frame::after {
-    content: "";
+  .work-border {
     position: absolute;
     inset: 0;
     z-index: 10;
+    width: 100%;
+    height: 100%;
+    fill: none;
     pointer-events: none;
-    border: 2px solid var(--ring);
-    border-image: conic-gradient(
-      from var(--work-frame-angle),
-      var(--ring),
-      var(--border) 35%,
-      var(--muted-foreground) 48%,
-      var(--surface) 54%,
-      var(--ring) 70%
-    ) 1;
   }
 
-  @property --work-frame-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
+  .work-border rect {
+    x: 1px;
+    y: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .work-frame::after {
-      animation: frame-reflection 9s linear infinite;
-    }
+  .rail {
+    stroke: color-mix(in srgb, var(--ring, #999) 70%, #478c88);
   }
 
-  @keyframes frame-reflection {
-    to {
-      --work-frame-angle: 360deg;
+  .trace {
+    stroke-dasharray: 7 93;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .teal {
+    stroke: color-mix(in srgb, #19b6a7 80%, var(--foreground, currentColor));
+  }
+
+  .copper {
+    stroke: color-mix(in srgb, #f69159 80%, var(--foreground, currentColor));
+    transform: scaleX(-1);
+    transform-origin: center;
+  }
+
+  .tip {
+    stroke: color-mix(in srgb, #ffdca7 70%, var(--foreground, currentColor));
+    stroke-dasharray: 0.7 99.3;
+    stroke-dashoffset: -6.3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trace {
+      display: none;
     }
   }
 </style>
