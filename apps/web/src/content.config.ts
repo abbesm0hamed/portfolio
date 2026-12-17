@@ -12,6 +12,7 @@ const work = defineCollection({
     role: z.string(),
     stack: z.string(),
     title: z.string(),
+    updatedAt: z.string().optional(),
     url: z.string().url().optional(),
     year: z.string(),
   }),

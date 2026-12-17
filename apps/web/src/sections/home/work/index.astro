@@ -3,6 +3,11 @@ import { getCollection } from "astro:content";
 import WorkCarousel from "./carousel.tsx";
 
 const workEntries = await getCollection("work");
+workEntries.sort((a, b) => {
+  const aDate = a.data.updatedAt ?? `${a.data.year}-01-01`;
+  const bDate = b.data.updatedAt ?? `${b.data.year}-01-01`;
+  return bDate.localeCompare(aDate);
+});
 const works = workEntries.map((entry, i) => ({
   desc: entry.data.description,
   images: entry.data.images,
